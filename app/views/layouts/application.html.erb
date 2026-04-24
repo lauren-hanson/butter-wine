@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Butter Wine" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <a href="/" class="navbar-brand">
+        <span class="navbar-icon">🍷</span>
+        <span class="navbar-title">Butter Wine</span>
+      </a>
+      <div class="navbar-links">
+        <%= link_to "Cellar", wines_path, class: "nav-link" %>
+        <%= link_to "+ Log Wine", new_wine_path, class: "nav-link nav-link-primary" %>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <% if notice.present? %>
+        <div class="flash-wrap"><div class="flash flash-notice"><%= notice %></div></div>
+      <% end %>
+      <% if alert.present? %>
+        <div class="flash-wrap"><div class="flash flash-alert"><%= alert %></div></div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-brand">Butter Wine</span>
+      <span class="footer-copy">Your personal cellar journal</span>
+    </footer>
+  </body>
+</html>

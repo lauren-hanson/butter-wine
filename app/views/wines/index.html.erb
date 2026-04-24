@@ -1,0 +1,76 @@
+<% content_for :title, "My Cellar — Butter Wine" %>
+
+<%# Full-height hero, text anchored bottom-left — faithful to Carmowood %>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Your personal cellar
+    </div>
+    <h1>Taste.<br><em>Remember.</em><br>Collect.</h1>
+    <p class="hero-sub">Every bottle deserves to be remembered. Log your wines, track your notes, and build your cellar.</p>
+    <div class="hero-actions">
+      <%= link_to "+ Log a Wine", new_wine_path, class: "btn btn-medium" %>
+      <%= link_to "Browse Cellar", "#cellar", class: "btn btn-border-light" %>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<% if @wines.any? %>
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-value"><%= @wines.count %></div>
+      <div class="stat-label">Wines Logged</div>
+    </div>
+    <% avg = @wines.where.not(rating: nil).average(:rating)&.round %>
+    <% if avg %>
+      <div class="stat-item">
+        <div class="stat-value"><%= avg %></div>
+        <div class="stat-label">Avg. Score</div>
+      </div>
+    <% end %>
+    <% rebuy = @wines.where(would_buy_again: true).count %>
+    <% if rebuy > 0 %>
+      <div class="stat-item">
+        <div class="stat-value"><%= rebuy %></div>
+        <div class="stat-label">Buy Again</div>
+      </div>
+    <% end %>
+    <% countries = @wines.where.not(country: [nil, '']).distinct.count(:country) %>
+    <% if countries > 0 %>
+      <div class="stat-item">
+        <div class="stat-value"><%= countries %></div>
+        <div class="stat-label"><%= 'Country'.pluralize(countries) %></div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<section class="section" id="cellar">
+  <% if @wines.empty? %>
+    <div class="empty-state">
+      <div class="empty-icon">🍾</div>
+      <h2>Your cellar awaits</h2>
+      <p>Start logging wines you've tried — notes, ratings, and the ones worth finding again.</p>
+      <%= link_to "Log your first wine", new_wine_path, class: "btn btn-dark" %>
+    </div>
+  <% else %>
+    <div class="section-top">
+      <div>
+        <div class="section-eyebrow">Collection</div>
+        <div class="section-title"><%= pluralize(@wines.count, "Bottle") %></div>
+      </div>
+      <%= link_to "+ Log a Wine", new_wine_path, class: "btn btn-border btn-sm" %>
+    </div>
+    <div class="wines-grid">
+      <% @wines.each do |wine| %>
+        <%= render wine %>
+      <% end %>
+    </div>
+  <% end %>
+</section>

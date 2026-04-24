@@ -1,0 +1,17 @@
+<% content_for :title, "Edit #{@wine.name} — Butter Wine" %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div>
+      <h1>Edit Wine</h1>
+      <p class="page-subtitle"><%= @wine.name %></p>
+    </div>
+    <div style="display:flex;gap:0.5rem;">
+      <%= link_to "View", @wine, class: "btn btn-border btn-sm" %>
+      <%= link_to "Back to Cellar", wines_path, class: "btn btn-border btn-sm" %>
+    </div>
+  </div>
+  <div class="form-card">
+    <%= render "form", wine: @wine %>
+  </div>
+</div>

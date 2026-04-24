@@ -1,0 +1,72 @@
+<%= form_with(model: wine) do |form| %>
+  <% if wine.errors.any? %>
+    <div class="form-errors">
+      <h2><%= pluralize(wine.errors.count, "error") %> prevented this wine from being saved:</h2>
+      <ul><% wine.errors.each do |e| %><li><%= e.full_message %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <div class="form-section-title">Identity</div>
+  <div class="form-grid">
+    <div class="form-group full">
+      <%= form.label :name, "Wine Name *" %>
+      <%= form.text_field :name, placeholder: "e.g. Château Margaux" %>
+    </div>
+    <div class="form-group">
+      <%= form.label :winery, "Winery / Producer" %>
+      <%= form.text_field :winery, placeholder: "e.g. Domaine Leflaive" %>
+    </div>
+    <div class="form-group">
+      <%= form.label :vintage, "Vintage" %>
+      <%= form.number_field :vintage, placeholder: "e.g. 2019", min: 1900, max: Date.current.year %>
+    </div>
+    <div class="form-group">
+      <%= form.label :varietal, "Grape / Varietal" %>
+      <%= form.text_field :varietal, placeholder: "e.g. Pinot Noir" %>
+    </div>
+    <div class="form-group">
+      <%= form.label :region, "Region / Appellation" %>
+      <%= form.text_field :region, placeholder: "e.g. Burgundy" %>
+    </div>
+    <div class="form-group">
+      <%= form.label :country, "Country" %>
+      <%= form.text_field :country, placeholder: "e.g. France" %>
+    </div>
+  </div>
+
+  <div class="form-section-title">Your Experience</div>
+  <div class="form-grid">
+    <div class="form-group">
+      <%= form.label :rating, "Score (1–100)" %>
+      <%= form.number_field :rating, placeholder: "e.g. 93", min: 1, max: 100 %>
+      <span class="form-hint">90+ outstanding · 95+ exceptional</span>
+    </div>
+    <div class="form-group">
+      <%= form.label :price, "Price ($)" %>
+      <%= form.number_field :price, placeholder: "e.g. 45.00", min: 0, step: 0.01 %>
+    </div>
+    <div class="form-group">
+      <%= form.label :date_tried, "Date Tried" %>
+      <%= form.date_field :date_tried %>
+    </div>
+    <div class="form-group" style="justify-content:flex-end;">
+      <div class="checkbox-row">
+        <%= form.check_box :would_buy_again %>
+        <%= form.label :would_buy_again, "Would buy again" %>
+      </div>
+    </div>
+    <div class="form-group full">
+      <%= form.label :tasting_notes, "Tasting Notes" %>
+      <%= form.text_area :tasting_notes, placeholder: "Describe the color, aroma, palate, and finish…" %>
+    </div>
+    <div class="form-group full">
+      <%= form.label :food_pairings, "Food Pairings" %>
+      <%= form.text_field :food_pairings, placeholder: "e.g. Grilled lamb, aged cheeses, truffle risotto" %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit wine.new_record? ? "Log Wine" : "Save Changes", class: "btn btn-dark" %>
+    <%= link_to "Cancel", wines_path, class: "btn btn-border" %>
+  </div>
+<% end %>
