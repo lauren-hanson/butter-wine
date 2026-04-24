@@ -1,40 +1,38 @@
 <% content_for :title, "#{@wine.name} — Butter Wine" %>
-<% stars = @wine.rating ? [(@wine.rating / 20.0).round, 5].min : nil %>
 
-<%# Dark hero, text bottom-left — Carmowood detail page pattern %>
+<%# Dark hero — text bottom-left, Carmowood project detail style %>
 <section class="detail-hero">
   <div class="detail-hero-inner">
     <div class="detail-eyebrow">Tasting Note</div>
-    <h1 class="detail-hero-name"><%= @wine.name %></h1>
+    <h2 class="detail-hero-name"><%= @wine.name %></h2>
     <% if @wine.winery.present? %>
       <p class="detail-hero-winery"><%= @wine.winery %></p>
     <% end %>
-
     <% if @wine.rating.present? %>
-      <div class="detail-hero-rating">
+      <div class="detail-rating-row">
         <div class="detail-rating-num"><%= @wine.rating %></div>
         <div class="detail-rating-label">Points<br>out of 100</div>
       </div>
     <% end %>
-
     <div class="detail-tags">
-      <% [@wine.varietal, @wine.vintage, @wine.region, @wine.country].compact.reject(&:blank?).each do |tag| %>
-        <span class="detail-tag"><%= tag %></span>
+      <% [@wine.varietal, @wine.vintage, @wine.region, @wine.country].compact.reject(&:blank?).each do |t| %>
+        <span class="detail-tag"><%= t %></span>
       <% end %>
     </div>
   </div>
 </section>
 
-<%# Facts grid %>
 <div class="detail-body">
+
+  <%# Facts grid — ruled, Carmowood data display pattern %>
   <% facts = [] %>
-  <% facts << { label: "Price",         value: "$#{number_with_precision(@wine.price, precision: 2)}" }       if @wine.price.present? %>
-  <% facts << { label: "Date Tried",    value: @wine.date_tried.strftime("%B %Y") }                           if @wine.date_tried.present? %>
-  <% facts << { label: "Food Pairings", value: @wine.food_pairings }                                           if @wine.food_pairings.present? %>
-  <% facts << { label: "Buy Again",     value: @wine.would_buy_again ? "Yes" : "No" }                         unless @wine.would_buy_again.nil? %>
+  <% facts << { label: "Price",         value: "$#{number_with_precision(@wine.price, precision: 2)}" }   if @wine.price.present? %>
+  <% facts << { label: "Date Tried",    value: @wine.date_tried.strftime("%B %Y") }                       if @wine.date_tried.present? %>
+  <% facts << { label: "Food Pairings", value: @wine.food_pairings }                                       if @wine.food_pairings.present? %>
+  <% facts << { label: "Buy Again",     value: @wine.would_buy_again ? "Yes" : "No" }                     unless @wine.would_buy_again.nil? %>
 
   <% if facts.any? %>
-    <div class="detail-facts-grid">
+    <div class="detail-facts">
       <% facts.each do |f| %>
         <div class="detail-fact">
           <div class="detail-fact-label"><%= f[:label] %></div>
@@ -45,17 +43,18 @@
   <% end %>
 
   <% if @wine.tasting_notes.present? %>
-    <div class="detail-text-block">
+    <div class="detail-text">
       <div class="detail-text-label">Tasting Notes</div>
       <p><%= @wine.tasting_notes %></p>
     </div>
   <% end %>
 
   <div class="detail-actions">
-    <%= link_to "Edit Wine", edit_wine_path(@wine), class: "btn btn-dark" %>
+    <%= link_to "Edit Wine", edit_wine_path(@wine), class: "btn btn-primary" %>
     <%= link_to "Back to Cellar", wines_path, class: "btn btn-border" %>
     <%= button_to "Delete", @wine, method: :delete,
           class: "btn btn-danger",
           form: { data: { turbo_confirm: "Remove #{@wine.name} from your cellar?" } } %>
   </div>
+
 </div>

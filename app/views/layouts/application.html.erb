@@ -14,16 +14,19 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-
   <body>
-    <nav class="navbar">
-      <a href="/" class="navbar-brand">
-        <span class="navbar-icon">🍷</span>
-        <span class="navbar-title">Butter Wine</span>
-      </a>
-      <div class="navbar-links">
-        <%= link_to "Cellar", wines_path, class: "nav-link" %>
-        <%= link_to "+ Log Wine", new_wine_path, class: "nav-link nav-link-primary" %>
+
+    <%# Navigation — exact Carmowood grid: 178px logo | auto nav %>
+    <nav id="menu">
+      <div class="logo-wrapper">
+        <a href="/">
+          <span>🍷</span>
+          <span>Butter Wine</span>
+        </a>
+      </div>
+      <div class="navigation-wrapper">
+        <%= link_to "Cellar", wines_path %>
+        <%= link_to "+ Log Wine", new_wine_path, class: "btn btn-primary btn-sm nav-cta" %>
       </div>
     </nav>
 
@@ -37,9 +40,10 @@
       <%= yield %>
     </main>
 
-    <footer class="footer">
-      <span class="footer-brand">Butter Wine</span>
+    <footer class="site-footer">
+      <span class="footer-name">Butter Wine</span>
       <span class="footer-copy">Your personal cellar journal</span>
     </footer>
+
   </body>
 </html>

@@ -1,52 +1,58 @@
 <%
-  stars  = wine.rating ? [((wine.rating / 20.0).round), 5].min : nil
-  v      = wine.varietal.to_s.downcase
-  thumb_class = if v.include?('blanc') || v.include?('chardonnay') || v.include?('riesling') || v.include?('sauvignon blanc') || v.include?('white')
-    'thumb--white'
-  elsif v.include?('rosé') || v.include?('rose') || v.include?('grenache') && !v.include?('noir')
-    'thumb--rose'
-  elsif v.include?('sparkling') || v.include?('champagne') || v.include?('prosecco') || v.include?('cava')
-    'thumb--sparkling'
+  v = wine.varietal.to_s.downcase
+  img_class = if v.match?(/blanc|chardonnay|riesling|pinot gris|pinot grigio|white|viognier|chenin|roussanne/)
+    'img-white'
+  elsif v.match?(/ros[eé]/)
+    'img-rose'
+  elsif v.match?(/sparkling|champagne|prosecco|cava|crémant|pét.nat/)
+    'img-sparkling'
   elsif v.present?
-    'thumb--red'
+    'img-red'
   else
-    'thumb--default'
+    'img-default'
   end
 %>
 
 <div id="<%= dom_id wine %>" class="wine-card">
 
-  <%# Carmowood-style image block at top %>
-  <div class="wine-card-thumb <%= thumb_class %>">
-    <div class="wine-card-thumb-bg">
-      <span class="thumb-icon">🍷</span>
+  <%# Image block — Carmowood card image area %>
+  <%= link_to wine do %>
+    <div class="wine-card-image">
+      <div class="wine-card-image-inner <%= img_class %>"></div>
+      <% if wine.rating.present? %>
+        <div class="img-score"><%= wine.rating %> pts</div>
+      <% end %>
+      <% unless wine.would_buy_again.nil? %>
+        <div class="img-badge <%= wine.would_buy_again ? 'img-badge-yes' : 'img-badge-no' %>">
+          <%= wine.would_buy_again ? "Buy Again" : "Pass" %>
+        </div>
+      <% end %>
     </div>
-    <% if wine.rating.present? %>
-      <div class="wine-card-thumb-score"><%= wine.rating %> pts</div>
-    <% end %>
-  </div>
+  <% end %>
 
+  <%# Below image — Carmowood: category · location, then title %>
   <div class="wine-card-body">
-    <%# Category / location row below image — Carmowood pattern %>
-    <div class="wine-card-meta">
+    <div class="wine-card-tags">
       <% if wine.varietal.present? %>
-        <span class="tag"><%= wine.varietal %></span>
+        <span class="card-tag"><%= wine.varietal %></span>
       <% end %>
       <% if wine.varietal.present? && (wine.region.present? || wine.country.present?) %>
-        <span class="tag-sep">·</span>
+        <span class="card-tag-sep">·</span>
       <% end %>
       <% if wine.region.present? %>
-        <span class="tag"><%= wine.region %></span>
+        <span class="card-tag"><%= wine.region %></span>
       <% elsif wine.country.present? %>
-        <span class="tag"><%= wine.country %></span>
+        <span class="card-tag"><%= wine.country %></span>
       <% end %>
       <% if wine.vintage.present? %>
-        <span class="tag-sep">·</span>
-        <span class="tag"><%= wine.vintage %></span>
+        <span class="card-tag-sep">·</span>
+        <span class="card-tag"><%= wine.vintage %></span>
       <% end %>
     </div>
 
-    <div class="wine-card-name"><%= wine.name %></div>
+    <%= link_to wine do %>
+      <div class="wine-card-name"><%= wine.name %></div>
+    <% end %>
 
     <% if wine.winery.present? %>
       <div class="wine-card-winery"><%= wine.winery %></div>
@@ -56,24 +62,17 @@
       <p class="wine-card-notes"><%= wine.tasting_notes %></p>
     <% end %>
 
-    <div class="wine-card-footer-strip">
-      <div style="display:flex;flex-direction:column;gap:3px;">
-        <% if wine.price.present? %>
-          <span class="wine-card-price">$<%= number_with_precision(wine.price, precision: 2) %></span>
-        <% end %>
-        <% if wine.date_tried.present? %>
-          <span class="wine-card-date"><%= wine.date_tried.strftime("%b %Y") %></span>
-        <% end %>
-      </div>
-      <% if !wine.would_buy_again.nil? %>
-        <span class="buy-badge <%= wine.would_buy_again ? 'buy-badge-yes' : 'buy-badge-no' %>">
-          <%= wine.would_buy_again ? "Buy again" : "Pass" %>
-        </span>
+    <div class="wine-card-meta-row">
+      <% if wine.price.present? %>
+        <span class="wine-card-price">$<%= number_with_precision(wine.price, precision: 2) %></span>
+      <% end %>
+      <% if wine.date_tried.present? %>
+        <span><%= wine.date_tried.strftime("%b %Y") %></span>
       <% end %>
     </div>
 
-    <div class="wine-card-link-row">
-      <%= link_to "View", wine, class: "btn btn-dark btn-sm" %>
+    <div class="wine-card-actions">
+      <%= link_to "View", wine, class: "btn btn-primary btn-sm" %>
       <%= link_to "Edit", edit_wine_path(wine), class: "btn btn-border btn-sm" %>
     </div>
   </div>

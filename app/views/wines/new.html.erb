@@ -1,14 +1,11 @@
 <% content_for :title, "Log a Wine — Butter Wine" %>
-
 <div class="page-wrap">
   <div class="page-header">
     <div>
-      <h1>Log a Wine</h1>
+      <h3>Log a Wine</h3>
       <p class="page-subtitle">Add a new bottle to your cellar</p>
     </div>
     <%= link_to "Back to Cellar", wines_path, class: "btn btn-border btn-sm" %>
   </div>
-  <div class="form-card">
-    <%= render "form", wine: @wine %>
-  </div>
+  <%= render "form", wine: @wine %>
 </div>
